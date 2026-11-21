@@ -1,22 +1,8 @@
-class Pizza{
-    fun addToppings(){
-        println("Toppings added...")
+fun main(){
+    val list = mutableListOf("Ayush", "Kotlin")
+
+    with(list){
+        this.add("Coding")
+        println(this)
     }
-
-    fun addCheese(){
-        println("Cheese added...")
-    }
-
-}
-
-fun main() {
-    makePizza {
-        addCheese()
-        addToppings()
-    }
-}
-
-fun makePizza(block : Pizza.() -> Unit): Pizza{
-    return Pizza().apply(block)
-
 }
