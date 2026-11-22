@@ -1,24 +1,20 @@
-fun main() {
-    val str : String? = "Ayush"
-
-    val list = mutableListOf("Ayush", "Kotlin")
-
-    val length : Int? = str?.let {
-        println("let() called on $it")
-        processNonNullString(str)
-        it.length
+class MultiportService(var url : String, var port : Int){
+    fun prepareRequest(): String {
+        return "Default Request"
     }
 
-    println(length)
-
-    val modifiedItem = list.first().let {
-        println(it)
-        it
-    }.uppercase()
-
-    println(modifiedItem)
+    fun query(request : String): String{
+        return "Request for query $request"
+    }
 }
 
-fun processNonNullString(i : String){
+fun main() {
+    val service =  MultiportService("www.youtube.come", 80)
 
+    service.run {
+        port = 8080
+        query(prepareRequest() + " to port $port")
+    }.also {
+        println(it) //prints query function result because run return last expression or result
+    }
 }
