@@ -1,20 +1,30 @@
 fun main() {
-    getCityDescription(User(Address("Mumbai")))
-    getCityDescription(User(null))
-    getCityDescription(User(Address(null)))
-    getCityDescription(null)
+    println(checkout(ShoppingCart()))
 }
 
-fun getCityDescription(user: User?) {
-    user?.let {
-        it.address?.let { address ->
-            address.city?.let { city ->
-                println("City: ${city.uppercase()} (length: ${city.length})")
-            } ?: println("No city")
-        } ?: println("No address")
-    } ?: println("No user")
+fun checkout(cart : ShoppingCart) : String{
+    with(cart){
+        addItem("Pen", 10)
+        addItem("Book", 50)
+        addItem("Bag", 200)
+
+        discountPercent = 10
+
+        return "Items: ${items.size} | Total: ${applyDiscount()} | Discount: $discountPercent%"
+    }
+
 }
 
-class User(val address: Address?)
+class ShoppingCart{
+    val items = mutableListOf<Pair<String, Int>>()
 
-class Address(val city: String?)
+    var discountPercent = 0
+
+    fun addItem(name : String, price : Int) = items.add(Pair(name, price))
+
+    fun totalBeforeDiscount() : Int = items.sumOf {it.second}
+
+    fun applyDiscount() : Int{
+        return (totalBeforeDiscount() - (totalBeforeDiscount() * discountPercent / 100))
+    }
+}
