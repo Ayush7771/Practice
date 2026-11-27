@@ -1,30 +1,22 @@
 fun main() {
-    println(checkout(ShoppingCart()))
+    println(createConfig("xyz.com", 8080, "Ayush"))
 }
 
-fun checkout(cart : ShoppingCart) : String{
-    with(cart){
-        addItem("Pen", 10)
-        addItem("Book", 50)
-        addItem("Bag", 200)
-
-        discountPercent = 10
-
-        return "Items: ${items.size} | Total: ${applyDiscount()} | Discount: $discountPercent%"
+fun createConfig(host : String, port : Int, name : String) : String?{
+    DatabaseConfig(host, port, name).run {
+        return if (validate()){
+            this.port = 5432
+            connectionString()
+        } else null
     }
-
 }
 
-class ShoppingCart{
-    val items = mutableListOf<Pair<String, Int>>()
+class DatabaseConfig(
+    var host : String,
+    var port : Int,
+    var name : String
+){
+    fun validate() : Boolean = host.isNotBlank() && port in 1..65535 && name.isNotBlank()
 
-    var discountPercent = 0
-
-    fun addItem(name : String, price : Int) = items.add(Pair(name, price))
-
-    fun totalBeforeDiscount() : Int = items.sumOf {it.second}
-
-    fun applyDiscount() : Int{
-        return (totalBeforeDiscount() - (totalBeforeDiscount() * discountPercent / 100))
-    }
+    fun connectionString(): String = "jdbc:postgresql://$host:$port/$name"
 }
