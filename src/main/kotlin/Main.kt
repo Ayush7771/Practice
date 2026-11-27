@@ -1,20 +1,20 @@
-class MultiportService(var url : String, var port : Int){
-    fun prepareRequest(): String {
-        return "Default Request"
-    }
-
-    fun query(request : String): String{
-        return "Request for query $request"
-    }
-}
-
 fun main() {
-    val service =  MultiportService("www.youtube.come", 80)
-
-    service.run {
-        port = 8080
-        query(prepareRequest() + " to port $port")
-    }.also {
-        println(it) //prints query function result because run return last expression or result
-    }
+    getCityDescription(User(Address("Mumbai")))
+    getCityDescription(User(null))
+    getCityDescription(User(Address(null)))
+    getCityDescription(null)
 }
+
+fun getCityDescription(user: User?) {
+    user?.let {
+        it.address?.let { address ->
+            address.city?.let { city ->
+                println("City: ${city.uppercase()} (length: ${city.length})")
+            } ?: println("No city")
+        } ?: println("No address")
+    } ?: println("No user")
+}
+
+class User(val address: Address?)
+
+class Address(val city: String?)
