@@ -1,22 +1,16 @@
+import java.util.Scanner
+
 fun main() {
-    println(createConfig("xyz.com", 8080, "Ayush"))
-}
+    val scanner = Scanner(System.`in`)
+    val s = scanner.next()
+    val n = scanner.nextInt()
 
-fun createConfig(host : String, port : Int, name : String) : String?{
-    DatabaseConfig(host, port, name).run {
-        return if (validate()){
-            this.port = 5432
-            connectionString()
-        } else null
+    if (n > s.length){
+        println(s)
+    } else {
+        val last = s.substring(range = 0..<n)
+        val first = s.substring(n)
+        println(first + last)
     }
-}
 
-class DatabaseConfig(
-    var host : String,
-    var port : Int,
-    var name : String
-){
-    fun validate() : Boolean = host.isNotBlank() && port in 1..65535 && name.isNotBlank()
-
-    fun connectionString(): String = "jdbc:postgresql://$host:$port/$name"
 }
