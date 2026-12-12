@@ -1,7 +1,15 @@
 fun main() {
-    println(calculateTotalPrice(120.0)(30.0))
+    val cost = calculateDeliveryCost(10.0)(20.0)("standard")
+    println(cost)
 }
 
-fun calculateTotalPrice(price: Double): (Double) -> Double {
-    return { price - (price * it / 100.0) }
+fun calculateDeliveryCost(weight: Double): (Double) -> (String) -> Double {
+    return { distance ->
+        { type ->
+            val baseCost = if (type == "standard") 5.0 else 10.0
+            val weightCost = weight * 0.5
+            val distanceCost = distance * 0.3
+            baseCost + weightCost + distanceCost
+        }
+    }
 }
