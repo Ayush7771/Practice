@@ -1,7 +1,7 @@
 fun main() {
-    println(calculatePrice(100.0, 20.0))
+    println(calculateTotalPrice(120.0)(30.0))
 }
 
-fun calculatePrice(price : Double, discount : Double): Double{
-    return price - (price * (discount / 100.0))
+fun calculateTotalPrice(price: Double): (Double) -> Double {
+    return { price - (price * it / 100.0) }
 }
