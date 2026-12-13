@@ -1,15 +1,18 @@
-fun main() {
-    val cost = calculateDeliveryCost(10.0)(20.0)("standard")
-    println(cost)
-}
+data class Person(var name: String, var age: Int)
 
-fun calculateDeliveryCost(weight: Double): (Double) -> (String) -> Double {
-    return { distance ->
-        { type ->
-            val baseCost = if (type == "standard") 5.0 else 10.0
-            val weightCost = weight * 0.5
-            val distanceCost = distance * 0.3
-            baseCost + weightCost + distanceCost
-        }
+fun main() {
+    val person = Person("Ayush", 22)
+
+    val result = person.apply {
+        age += 3
+    }.also {
+        it.name = it.name.uppercase()
+    }.run {
+        age * 2
+    }.let {
+        it + 10
     }
+
+    println(person)
+    println(result)
 }
