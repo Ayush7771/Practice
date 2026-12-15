@@ -1,44 +1,31 @@
-fun main() {
-    val person = Person.Builder()
-        .setFirstName("Ayush")
-        .build()
-}
-
-class Person private constructor(
+data class Person(
     val firstName : String,
     val lastName : String,
     val age : Int,
     val address : String
+)
 
-){
-    class Builder{
-        var firstName : String = ""
-        var lastName : String = ""
-        var age : Int = 0
-        var address : String = ""
+class PersonBuilder{
+    var firstName : String = ""
+    var lastName : String = ""
+    var age : Int = 0
+    var address : String = ""
 
-        fun setFirstName(firstName: String) : Builder{
-            this.firstName = firstName
-            return this
-        }
+    fun build() : Person = Person(firstName, lastName, age, address)
 
-        fun setLastName(lastName: String) : Builder{
-            this.lastName = lastName
-            return this
-        }
+}
 
-        fun setAge(age : Int): Builder{
-            this.age= age
-            return this
-        }
+fun person(init : PersonBuilder.() -> Unit) : Person{
+    return PersonBuilder().apply(init).build()
+}
 
-        fun setAddress(address: String): Builder{
-            this.address = address
-            return this
-        }
-
-        fun build(): Person{
-            return Person(this.firstName, lastName, age, address)
-        }
+fun main() {
+    val ayush = person {
+        firstName = "Ayush"
+        lastName = "Gupta"
+        age = 22
+        address = "Odisha"
     }
+
+    println(ayush)
 }
