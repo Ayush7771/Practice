@@ -1,3 +1,6 @@
+@DslMarker
+annotation class TreeNodeDslMarker
+
 data class TreeNode(var value : String = ""){
     val children  = mutableListOf<TreeNode>()
 
@@ -6,6 +9,8 @@ data class TreeNode(var value : String = ""){
     }
 }
 
+
+@TreeNodeDslMarker
 class TreeNodeBuilder(
     private val node : TreeNode = TreeNode(),
 ){
