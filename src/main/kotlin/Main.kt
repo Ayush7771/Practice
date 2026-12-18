@@ -1,31 +1,64 @@
-data class Person(
-    val firstName : String,
-    val lastName : String,
-    val age : Int,
-    val address : String
-)
+data class TreeNode(var value : String = ""){
+    val children  = mutableListOf<TreeNode>()
 
-class PersonBuilder{
-    var firstName : String = ""
-    var lastName : String = ""
-    var age : Int = 0
-    var address : String = ""
-
-    fun build() : Person = Person(firstName, lastName, age, address)
-
+    fun addChild(child : TreeNode){
+        children.add(child)
+    }
 }
 
-fun person(init : PersonBuilder.() -> Unit) : Person{
-    return PersonBuilder().apply(init).build()
-}
-
-fun main() {
-    val ayush = person {
-        firstName = "Ayush"
-        lastName = "Gupta"
-        age = 22
-        address = "Odisha"
+class TreeNodeBuilder(
+    private val node : TreeNode = TreeNode(),
+){
+    fun value (value: String){
+        node.value = value
     }
 
-    println(ayush)
+    fun child(block : TreeNodeBuilder.()-> Unit){
+        val childNode = TreeNode()
+        val childBuilder = TreeNodeBuilder(childNode)
+        childBuilder.block()
+        node.addChild(childNode)
+    }
+
+    fun build() : TreeNode = node
+
+}
+
+
+fun buildTree(block: TreeNodeBuilder.() -> Unit) : TreeNode{
+    return TreeNodeBuilder().apply(block).build()
+}
+
+
+fun main() {
+    val tree = buildTree {
+        value("Root")
+        child {
+            value("Child 1")
+            child {
+                value("GrandChild 1.1")
+            }
+            child {
+                value("GrandChild 1.2")
+            }
+        }
+        child {
+            value("Child 2")
+            child {
+                value("GrandChild 2.1")
+            }
+        }
+    }
+
+
+    printTree(tree)
+
+}
+
+fun printTree(node : TreeNode, level : Int = 0){
+    val indentation = " ".repeat(level)
+    println("$indentation${node.value}")
+    for (child in node.children){
+        printTree(child, level + 1)
+    }
 }
