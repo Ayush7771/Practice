@@ -1,38 +1,41 @@
-data class Person(
-    val name: String,
-    val age: Int
-)
+@DslMarker
+annotation class CarDsl
 
-class PersonBuilder {
-    private var name = ""
-    private var age = 0
+@DslMarker
+annotation class Good
 
-    fun setName(value: String): PersonBuilder {
-        return this.apply {
-            name = value
-        }
-    }
+@CarDsl
+class Engine{
+    var power = 100
+    var fuel = "Petrol"
+}
 
-    fun setAge(value : Int) : PersonBuilder{
-        return this.apply {
-            age = value
-        }
-    }
+@CarDsl
+class Car{
+    var brand = "Mahindra"
+    var model = "Bolero"
+    var engine = Engine()
 
-    fun build() : Person{
-        return Person(name, age)
+    fun engine(action : Engine.()-> Unit) : Engine{
+        return engine.apply(action)
     }
 }
 
-fun person(init : PersonBuilder.()-> Unit) : Person{
-    return PersonBuilder().apply ( init ).build()
+fun buildCar(action : Car.()-> Unit) : Car{
+    return Car().apply{action()}
 }
 
 fun main() {
-    val ayush = PersonBuilder()
-        .setName("Ayush")
-        .setAge(22)
-        .build()
+    val car = buildCar {
+        brand = "BMW"
+        engine {
+            this@buildCar.brand = "Ay"
+        }
+    }
+    println(car.brand)
+    println(car.model)
 
-    println(ayush)
+
+    println(car.engine.power)
+    println(car.engine.fuel)
 }
