@@ -1,41 +1,26 @@
-@DslMarker
-annotation class CarDsl
+data class TreeNode(var value : String){
+    private val children = mutableListOf<TreeNode>()
 
-@DslMarker
-annotation class Good
-
-@CarDsl
-class Engine{
-    var power = 100
-    var fuel = "Petrol"
-}
-
-@CarDsl
-class Car{
-    var brand = "Mahindra"
-    var model = "Bolero"
-    var engine = Engine()
-
-    fun engine(action : Engine.()-> Unit) : Engine{
-        return engine.apply(action)
+    fun addChild(child : TreeNode){
+        children.add(child)
     }
-}
 
-fun buildCar(action : Car.()-> Unit) : Car{
-    return Car().apply{action()}
+    fun getSize() : Int = children.size
 }
 
 fun main() {
-    val car = buildCar {
-        brand = "BMW"
-        engine {
-            this@buildCar.brand = "Ay"
-        }
-    }
-    println(car.brand)
-    println(car.model)
+    val root = TreeNode("Root")
+    val child1 = TreeNode("Child 1")
+    val child2 = TreeNode("Child 2")
+    val grandChild1 = TreeNode("Grandchild 1")
 
+    root.addChild(child1)
+    root.addChild(child2)
 
-    println(car.engine.power)
-    println(car.engine.fuel)
+    child1.addChild(grandChild1)
+
+    println(root.getSize())
+    println(child1.getSize())
+
+    println(child2.getSize())
 }
