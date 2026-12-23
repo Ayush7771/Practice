@@ -1,26 +1,72 @@
-data class TreeNode(var value : String){
-    private val children = mutableListOf<TreeNode>()
+@DslMarker
+annotation class BillDsl
+data class Bill(val customerName : String, val items : List<Item>){
+    fun total() : Int = items.sumOf {
+        it.price * it.quantity
+    }
+}
+data class Item(val name: String, val price: Int, val quantity: Int)
 
-    fun addChild(child : TreeNode){
-        children.add(child)
+@BillDsl
+class BillBuilder {
+    var customerName: String = ""
+
+    private val items = mutableListOf<Item>()
+
+    fun item(init: ItemBuilder.() -> Unit) {
+        ItemBuilder().apply(init).build().also {
+            items.add(it)
+        }
     }
 
-    fun getSize() : Int = children.size
+    fun build() : Bill{
+        return Bill(customerName, items.toList())
+    }
+
 }
 
+@BillDsl
+class ItemBuilder {
+    var name = ""
+    var price = 0
+    var quantity = 0
+
+    fun build(): Item {
+        return Item(name, price, quantity)
+    }
+}
+
+
+fun buildBill(init: BillBuilder.() -> Unit): Bill {
+    return BillBuilder().apply(init).build()
+}
+
+
 fun main() {
-    val root = TreeNode("Root")
-    val child1 = TreeNode("Child 1")
-    val child2 = TreeNode("Child 2")
-    val grandChild1 = TreeNode("Grandchild 1")
+    val bill = buildBill {
+        customerName = "Rahul"
 
-    root.addChild(child1)
-    root.addChild(child2)
+        item {
+            name = "Photocopy"
+            price = 2
+            quantity = 50
+        }
 
-    child1.addChild(grandChild1)
+        item {
+            name = "Lamination"
+            price = 30
+            quantity = 2
+        }
 
-    println(root.getSize())
-    println(child1.getSize())
+        item {
+            name = "Passport Photo"
+            price = 80
+            quantity = 1
+        }
+    }
 
-    println(child2.getSize())
+    println(bill.customerName)
+    println(bill.items.size)
+    println(bill.items[1].name)
+    println(bill.total())
 }
